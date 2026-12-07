@@ -461,111 +461,311 @@ cliente), acompanhar horas de programação ou levar os dados para uma planilha.
 
 ## 8. Visualização principal
 
-| Histórico | Espectro |
-|---|---|
-| ![Histórico](images/pt-BR/history.png) | ![Espectro](images/pt-BR/spectrum.png) |
-
 A caixa **Visualização principal** (barra superior) escolhe o que a área maior da janela
-mostra. A escolha fica salva e vale para o modo ao vivo e o modo arquivo. A coluna de
-leituras, os medidores de pico, a correlação e a imagem estéreo continuam visíveis em todas
-as visualizações.
+mostra: **Radar**, **Histórico de loudness**, **Barras**, **Distribuição de loudness**,
+**Analisador de espectro** ou **Vectorscópio**. A escolha fica salva e vale para o modo ao vivo
+e o modo arquivo. A coluna de leituras, os medidores de pico, a correlação e a imagem estéreo
+continuam visíveis em todas as visualizações.
 
-### 8.1 Radar
+Nenhuma visualização muda a medição: elas só mostram de formas diferentes os mesmos valores.
+Escolha a que responde à sua pergunta:
 
-Mostra o loudness de curto prazo num histórico circular e o loudness momentâneo no anel externo.
-É a visualização mais usada em radiodifusão, porque mostra numa só olhada como o programa se
-comportou nos últimos minutos.
+| Pergunta | Visualização |
+|---|---|
+| Como o programa se comportou nos últimos minutos ou horas? | Radar |
+| Em que momento exato o volume subiu ou caiu? | Histórico de loudness |
+| Quais são os valores agora, lado a lado? | Barras |
+| O programa passou a maior parte do tempo no alvo? Quão dinâmico ele é? | Distribuição de loudness |
+| O equilíbrio entre graves, médios e agudos está bom? | Analisador de espectro |
+| A imagem estéreo está larga demais, estreita demais ou com problema de fase? | Vectorscópio |
 
-**Como ler:**
+### 8.1 Cores de loudness (comuns a todas as visualizações)
 
-- **Ponteiro:** gira como um relógio. Cada volta cobre o tempo escolhido em
-  **Configurações > Medidores > Radar: tempo por volta** (1 min, 5 min (padrão), 15 min, 1 h,
-  4 h ou 24 h). No modo arquivo, o arquivo inteiro ocupa uma volta.
-- **Área preenchida:** a distância ao centro é o loudness de **curto prazo** em relação ao alvo.
-  Quanto mais longe do centro, mais alto.
-- **Cores da área:**
+O radar, as barras, a distribuição e o mostrador momentâneo pintam cada nível de loudness com
+a mesma cor, conforme a distância ao **alvo** da norma. Os limites das faixas dependem da
+**tolerância** da norma escolhida:
 
-  | Cor | Significado |
-  |---|---|
-  | Azul | Bem abaixo do alvo |
-  | Verde-água | Abaixo do alvo |
-  | Verde | No alvo |
-  | Amarelo | Acima do alvo |
-  | Vermelho | Bem acima do alvo |
+| Cor | Faixa (em relação ao alvo) | Exemplo com EBU R 128 (alvo -23, ±0,5 LU) |
+|---|---|---|
+| Azul | Mais de 24 LU abaixo | abaixo de -47 LUFS |
+| Verde-água | De 24 a 12 LU abaixo | -47 a -35 LUFS |
+| Verde | De 12 LU abaixo até a tolerância de baixo menos 2 LU | -35 a -25,5 LUFS |
+| Verde-claro (no alvo) | Da tolerância de baixo menos 2 LU até a tolerância de cima | -25,5 a -22,5 LUFS |
+| Amarelo | Da tolerância de cima até 6 LU acima dela | -22,5 a -16,5 LUFS |
+| Vermelho | Mais de 6 LU acima da tolerância de cima | acima de -16,5 LUFS |
 
-- **Anéis:** ficam a 6 LU um do outro por padrão, com 6 anéis abaixo do alvo e 2 acima (de -36 a
-  +12 LU). **Configurações > Medidores > Radar: LU entre anéis** muda o espaçamento de 3 a 12
-  LU: com 3 LU, a escala vai de -18 a +6 LU, para ver de perto programas mantidos perto do alvo.
-- **Anel externo (mostrador momentâneo):** um arco que acompanha o loudness **momentâneo**. O
-  alvo fica às 12 horas e +18 LU às 3 horas. Escolha **+9 LU** em
-  **Configurações > Medidores > Radar: faixa do mostrador momentâneo** para uma escala mais fina.
-- **Anéis tracejados:** máximo (vermelho) e mínimo (azul) de curto prazo da norma, quando ela os
-  define (por exemplo EBU R 128 s1). Podem ser desligados em
-  **Configurações > Medidores > Limites de curto prazo nos gráficos**.
-- **Lâmpada Pico:** acende quando o true peak passa do nível de alerta (o limite da norma por
-  padrão, ou um nível à sua escolha) e fica acesa pelo tempo de retenção configurado.
-- **Lâmpada Alto:** acende quando o momentâneo passa do alvo pelo valor configurado (8 LU por
-  padrão). Avisa sobre trechos muito mais altos que o resto, como gritos, explosões ou vinhetas
-  estouradas.
+Ou seja: o **verde-claro** é a zona boa, o **amarelo** avisa que está alto e o **vermelho**
+indica que está bem alto. Os tons de verde mais escuros e o azul indicam trechos baixos, como
+falas suaves, pausas e fades.
 
-### 8.2 Histórico de loudness
+A **faixa verde translúcida** que aparece atrás do histórico, das barras e da distribuição é a
+tolerância exata da norma (no exemplo, de -23,5 a -22,5 LUFS).
 
-Um gráfico de linhas ao longo do tempo:
+### 8.2 Radar
 
-- **linha grossa:** loudness de curto prazo;
-- **linha fina:** loudness momentâneo;
-- **faixa de tolerância** em torno do **alvo**;
-- **linha do integrado**, para ver se o programa como um todo está no alvo;
-- limites de curto prazo da norma, quando houver.
+![Radar](images/pt-BR/live.png)
 
-**Para que serve:** ver a evolução de um programa e localizar o momento exato em que algo
-subiu ou caiu demais.
+O radar mostra a história recente do loudness de curto prazo num círculo, como a tela de um
+radar, e o loudness momentâneo num mostrador em volta. É a visualização mais usada em
+radiodifusão, porque mostra numa só olhada como o programa se comportou e se está no alvo
+agora.
 
-### 8.3 Barras
+#### Elementos do radar
 
-Medidores de barra para o loudness **momentâneo**, de **curto prazo** e **integrado**, a
-**faixa de loudness** e o **true peak máximo**. É o formato tradicional dos medidores de
-console. Útil em janelas pequenas ou para ver todos os valores lado a lado.
+| Elemento | O que significa |
+|---|---|
+| **Ponteiro** (linha clara que gira) | A posição atual. Gira no sentido horário, como um relógio, e dá uma volta completa no tempo escolhido em **Radar: tempo por volta** |
+| **Área colorida** | O loudness de **curto prazo** (3 s) ao longo do tempo. Cada fatia é um instante: quanto mais longe do centro, mais alto. A fatia é pintada em camadas de cor desde o centro até o valor, então a **cor da borda externa** de cada fatia é a que indica o nível daquele momento ([seção 8.1](#81-cores-de-loudness-comuns-a-todas-as-visualizações)) |
+| **Vão à frente do ponteiro** | A fatia logo à frente do ponteiro é apagada. O que está atrás do ponteiro é recente; o que está à frente do vão é da volta anterior e vai sendo sobrescrito |
+| **Furo central** | O fundo da escala: valores iguais ou abaixo de 6 anéis sob o alvo (-36 LU no padrão), como silêncio, ficam escondidos ali |
+| **Anéis** | Níveis fixos de loudness, a cada **LU entre anéis** (6 LU no padrão). Há 6 abaixo do alvo e 2 acima. O anel do **alvo** é mais claro e grosso |
+| **Números no raio das 12 horas** | O valor dos anéis: alvo, -6, -12, -18 (no padrão), na unidade escolhida. Em telas pequenas, alguns números são omitidos para não se sobreporem |
+| **Borda externa da área** | O topo da escala: 2 anéis acima do alvo (+12 LU no padrão). Valores acima disso encostam na borda |
+| **Raios** (linhas do centro para fora) | Dividem a volta em 12 partes, como as horas de um relógio. Com 5 min por volta, cada raio vale 25 s; com 1 h, 5 min; com 24 h, 2 h |
+| **Anéis tracejados** | Vermelho: máximo de curto prazo da norma. Azul: mínimo. Só aparecem se a norma os define (por exemplo EBU R 128 s1) e se **Limites de curto prazo nos gráficos** estiver ligado |
+| **Mostrador momentâneo** (traços em volta do círculo) | O loudness **momentâneo** (400 ms). Veja abaixo |
+| **Lâmpada Pico** (canto superior esquerdo) | Vermelha quando o true peak passa do nível de alerta. Fica acesa pelo tempo de **Retenção da lâmpada "Pico"** |
+| **Lâmpada Alto** (canto superior direito) | Vermelha quando o momentâneo passa do alvo pelo valor de **Lâmpada "Alto"** (8 LU no padrão). Avisa sobre gritos, explosões ou vinhetas estouradas |
+| **Predefinição** (canto inferior esquerdo) | O nome da norma em uso. Só no modo ao vivo; no modo arquivo o nome do arquivo está no cabeçalho dos detalhes |
+| **Unidade e tempo** (canto inferior direito) | A unidade de loudness em uso (LUFS, LKFS ou LU) e o **tempo de medição** desde o último Zerar. No modo arquivo, a duração do arquivo ou o tempo até o cursor |
 
-### 8.4 Distribuição de loudness
+**Quanto tempo cabe numa fatia:** o radar tem no máximo 720 fatias por volta. Quando cada
+fatia cobre mais de 100 ms (em voltas de 2 min ou mais), ela mostra o **maior** valor de curto
+prazo daquele intervalo, para que nenhum pico de volume desapareça. Com 24 h por volta, cada
+fatia cobre 2 minutos.
 
-Um histograma: quanto tempo o programa passou em cada nível de curto prazo. Mostra também:
+#### Mostrador momentâneo
 
-- a **faixa de loudness**: a área entre o percentil 10 e o percentil 95, a mesma da LRA;
-- o **tempo dentro da tolerância**: a porcentagem do tempo em que o curto prazo esteve dentro
-  da faixa da norma.
+Os traços em volta do círculo formam um medidor em arco, um traço por LU:
 
-**Para que serve:** entender a dinâmica do programa. Um histograma estreito e alto indica áudio
-uniforme; um largo indica áudio dinâmico. Também mostra se o programa passou a maior parte do
-tempo no alvo ou se só a média ficou no alvo.
+- **Começo** às 6 horas, bem abaixo do alvo (2 vezes a faixa do mostrador abaixo do alvo: -36 LU
+  com +18 LU, -18 LU com +9 LU).
+- **Alvo** às 12 horas.
+- **+18 LU** (ou **+9 LU**) às 3 horas, conforme **Radar: faixa do mostrador momentâneo**.
+- **Fim** às 4 horas.
+- Os traços se acendem do começo até o valor momentâneo atual, com as cores da
+  [seção 8.1](#81-cores-de-loudness-comuns-a-todas-as-visualizações).
+- Um **traço cinza-claro** isolado marca o **momentâneo máximo** desde o último Zerar.
+- Os números em volta aparecem a cada um terço da faixa: a cada 6 LU com +18 LU, a cada 3 LU
+  com +9 LU.
 
-### 8.5 Analisador de espectro
+**Por que +9 LU:** num programa mantido perto do alvo (por exemplo um jornal de TV), +9 LU
+espalha a escala e deixa ver variações pequenas. Para música ou programas com muita dinâmica,
++18 LU evita que o mostrador fique no máximo o tempo todo.
 
-Analisador em tempo real de 20 Hz a 20 kHz:
+#### No modo arquivo
 
-- **31 bandas** (1/3 de oitava, padrão) ou **10 bandas** (oitava);
-- **resposta**: lenta (1 s), rápida (125 ms, padrão) ou impulso (subida 35 ms, queda 1,5 s);
-- **retenção de pico** opcional: marca o maior nível recente de cada banda;
-- **escala** manual ou automática.
+- O arquivo inteiro ocupa **uma volta**. Durante a análise, o círculo vai sendo preenchido.
+- Sem cursor, o ponteiro fica no fim e o mostrador mostra o **momentâneo máximo** do arquivo.
+- Com cursor, o radar mostra o arquivo só até o cursor, e o mostrador mostra o momentâneo
+  naquele ponto.
 
-Mostra a soma dos dois primeiros canais. **Passe o mouse sobre uma banda** para ler a frequência
-e o nível. Os ajustes ficam em **Configurações > Analisadores**
-([seção 12.6](#126-aba-analisadores)).
+#### Configurações que afetam o radar
 
-No modo arquivo, o espectro precisa do próprio áudio: pressione **play** para vê-lo.
+| Configuração | Efeito no radar |
+|---|---|
+| **Norma** (barra superior) | Posição do alvo, limites das cores (tolerância), anéis tracejados e nível da lâmpada Pico (no modo "Limite da norma") |
+| **Medidores > Unidade de loudness** | Números dos anéis, do mostrador e unidade no canto. Em LU, o alvo aparece como 0 |
+| **Medidores > Radar: tempo por volta** | Tempo de uma volta: 1 min, 5 min, 15 min, 1 h, 4 h ou 24 h. Também define a janela do histórico de loudness ([seção 8.3](#83-histórico-de-loudness)) |
+| **Medidores > Radar: LU entre anéis** | Distância entre os anéis (3 a 12 LU) e, com ela, a escala inteira: de -6 a +2 anéis em torno do alvo |
+| **Medidores > Radar: faixa do mostrador momentâneo** | +9 ou +18 LU às 3 horas |
+| **Medidores > Lâmpada "Alto"** | Quanto o momentâneo precisa passar do alvo para acender a lâmpada |
+| **Medidores > Lâmpada "Pico" e marca nos medidores de pico** | Nível que acende a lâmpada Pico (limite da norma, um nível fixo ou desligado) |
+| **Medidores > Retenção da lâmpada "Pico"** | Quanto tempo a lâmpada fica acesa |
+| **Medidores > Limites de curto prazo nos gráficos** | Mostra ou esconde os anéis tracejados |
+| **Zerar** | Apaga o radar, o máximo do mostrador, as lâmpadas e o tempo |
 
-### 8.6 Vectorscópio
+**Dica de uso:** num programa bem nivelado, a área colorida forma um anel quase redondo, com a
+borda em verde-claro rente ao anel do alvo. Pontas amarelas ou vermelhas mostram trechos altos;
+"mordidas" em direção ao centro mostram trechos baixos ou pausas.
 
-Mostra a imagem estéreo como uma nuvem de pontos:
+### 8.3 Histórico de loudness
 
-- **eixo vertical:** sinal mono (esquerdo igual ao direito);
-- **eixo horizontal:** sinal fora de fase (esquerdo oposto ao direito);
-- uma nuvem estreita e vertical indica som quase mono; uma nuvem larga indica estéreo amplo;
-  uma nuvem deitada na horizontal indica problema de fase.
+![Histórico de loudness](images/pt-BR/history.png)
 
-Escala fixa (a borda do círculo é um nível de 0 a -24 dBFS) ou ganho automático (lento ou
-rápido, padrão), que amplia programas baixos para que a imagem sempre preencha a tela. No modo
-arquivo, pressione **play** para vê-lo.
+Um gráfico de linhas: o tempo no eixo horizontal e o loudness no eixo vertical.
+
+#### Elementos do histórico
+
+| Elemento | O que significa |
+|---|---|
+| **Linha amarela grossa** | Loudness de **curto prazo** (3 s). É a curva principal |
+| **Linha azul-clara fina** | Loudness **momentâneo** (400 ms). Mais agitada, mostra os picos rápidos de volume |
+| **Linha branca tracejada** | Loudness **integrado** atual. Mostra se o programa como um todo está no alvo |
+| **Faixa verde translúcida** | A tolerância da norma em torno do alvo |
+| **Linhas tracejadas vermelha e azul** | Máximo e mínimo de curto prazo da norma, quando ela os define |
+| **Escala da esquerda** | De 36 LU abaixo a 12 LU acima do alvo, com um número a cada 6 LU na unidade escolhida. A linha do alvo é mais clara |
+| **Legenda** (canto superior direito) | Identifica as três linhas. Some quando a janela é estreita demais |
+| **Régua de tempo** (embaixo) | No modo ao vivo: o mais recente fica à direita, marcado **agora**, e as outras marcas mostram há quanto tempo (por exemplo -2:30). No modo arquivo: de 0:00 até a duração |
+| **Linha azul vertical** | Só no modo arquivo: o cursor. A parte depois dele fica escurecida |
+
+**Detalhes:**
+
+- Valores abaixo da escala (silêncio) não são desenhados: a linha é interrompida.
+- Quando há mais pontos do que pixels (janelas longas), cada coluna de pixels mostra o
+  **maior** valor daquele intervalo, para que nenhum pico desapareça.
+- No modo ao vivo, o gráfico rola para a esquerda e começa a se encher pela direita depois de
+  um Zerar.
+- No modo arquivo, a linha do integrado mostra o integrado **até o cursor**, se houver um.
+
+#### Configurações que afetam o histórico
+
+| Configuração | Efeito |
+|---|---|
+| **Norma** | Posição do alvo, faixa de tolerância e linhas de limite |
+| **Medidores > Unidade de loudness** | Números da escala |
+| **Medidores > Radar: tempo por volta** | **Quanto tempo o gráfico mostra no modo ao vivo**: 1 min, 5 min, 15 min, 1 h, 4 h ou 24 h. O nome cita o radar, mas a opção vale para as duas visualizações |
+| **Medidores > Limites de curto prazo nos gráficos** | Mostra ou esconde as linhas tracejadas |
+| **Zerar** | Apaga o gráfico |
+
+### 8.4 Barras
+
+Medidores de barra verticais, no formato tradicional dos consoles de áudio.
+
+#### Elementos das barras
+
+| Elemento | O que significa |
+|---|---|
+| **Barra Momentâneo** | Loudness momentâneo (400 ms) |
+| **Barra Curto prazo** | Loudness de curto prazo (3 s) |
+| **Barra Integrado** | Loudness integrado desde o Zerar. Embaixo dela aparece também a **LRA** em LU |
+| **Cores dentro das barras** | As cores da [seção 8.1](#81-cores-de-loudness-comuns-a-todas-as-visualizações), empilhadas de baixo até o valor |
+| **Traço branco no topo da barra** | O valor exato |
+| **Número embaixo da barra** | O valor na unidade escolhida |
+| **Escala da esquerda** | A mesma do histórico: de 36 LU abaixo a 12 LU acima do alvo, a cada 6 LU |
+| **Faixa verde translúcida** | A tolerância da norma |
+| **Barra True peak (dBTP)** (à direita) | O **true peak máximo** desde o Zerar, numa escala própria de -30 a +3 dBTP. A parte acima do limite de true peak da norma fica vermelha |
+| **Traço vermelho na barra de true peak** | O limite de true peak da norma (-1 dBTP quando a norma não define um) |
+| **Número do true peak** | Fica vermelho quando passa do limite |
+
+**No modo arquivo:** sem cursor, as barras Momentâneo e Curto prazo mostram os **máximos** do
+arquivo e a Integrado o valor do arquivo inteiro. Com cursor, mostram os valores naquele ponto.
+
+#### Configurações que afetam as barras
+
+| Configuração | Efeito |
+|---|---|
+| **Norma** | Alvo, faixa de tolerância, cores e limite da barra de true peak. A barra de true peak usa sempre o limite da norma, mesmo que a lâmpada Pico esteja configurada com outro nível |
+| **Medidores > Unidade de loudness** | Números da escala e dos valores |
+| **Zerar** | Zera o integrado, a LRA e o true peak máximo |
+
+### 8.5 Distribuição de loudness
+
+Um histograma deitado: o loudness no eixo vertical (a mesma escala do histórico) e, no
+horizontal, quanto tempo o programa passou em cada nível.
+
+#### Elementos da distribuição
+
+| Elemento | O que significa |
+|---|---|
+| **Barras horizontais** | Cada barra é uma faixa de 1 LU de loudness de curto prazo. O comprimento é o tempo passado naquele nível, relativo ao nível mais frequente: a barra mais comprida é o nível em que o programa mais ficou |
+| **Cores das barras** | As cores da [seção 8.1](#81-cores-de-loudness-comuns-a-todas-as-visualizações) |
+| **Faixa verde translúcida** | A tolerância da norma |
+| **Faixa azul com a etiqueta "LRA"** | A faixa de loudness: do percentil 10 ao percentil 95 dos valores de curto prazo, depois do gate relativo de -20 LU, como na EBU Tech 3342 |
+| **Linhas tracejadas vermelha e azul** | Máximo e mínimo de curto prazo da norma, quando ela os define |
+| **"Dentro da tolerância: X %"** (título, à direita) | A porcentagem do tempo em que o curto prazo esteve dentro da faixa de tolerância da norma |
+| **"LRA y LU"** (título, à direita) | O valor oficial da faixa de loudness, o mesmo da leitura "Faixa de loudness" |
+
+**De onde vêm os dados:** no modo ao vivo, um valor de curto prazo é contado a cada 100 ms desde
+o último Zerar. No modo arquivo, contam todos os valores a partir do primeiro trecho completo de
+3 s, ou só até o cursor, se houver um. Enquanto não há dados, aparece "Aguardando áudio".
+
+**Como interpretar:**
+
+- **Barras concentradas dentro da faixa verde** e porcentagem alta: o programa ficou no alvo a
+  maior parte do tempo.
+- **Distribuição estreita** (LRA baixa): áudio uniforme, muito comprimido.
+- **Distribuição larga ou com dois picos**: partes altas e baixas bem diferentes, por exemplo
+  música alta e falas baixas. O integrado pode estar no alvo mesmo assim, mas o ouvinte vai
+  mexer no volume.
+
+#### Configurações que afetam a distribuição
+
+| Configuração | Efeito |
+|---|---|
+| **Norma** | Alvo, cores, faixa de tolerância e, por isso, a porcentagem "dentro da tolerância"; linhas de limite |
+| **Medidores > Unidade de loudness** | Números da escala |
+| **Medidores > Limites de curto prazo nos gráficos** | Mostra ou esconde as linhas tracejadas |
+| **Zerar** | Recomeça a contagem |
+
+### 8.6 Analisador de espectro
+
+![Analisador de espectro](images/pt-BR/spectrum.png)
+
+Mostra o nível de cada faixa de frequência, dos graves (à esquerda) aos agudos (à direita),
+de 20 Hz a 20 kHz.
+
+#### Elementos do espectro
+
+| Elemento | O que significa |
+|---|---|
+| **Título** | "Espectro (1/3 de oitava)" com 31 bandas ou "Espectro (oitava)" com 10 bandas |
+| **Barras** | O nível de cada banda, em dB. **0 dB** equivale a uma senoide no fundo de escala dentro daquela banda |
+| **Cor das barras** | Depende do nível absoluto: verde-água nos níveis baixos (perto de -84 dB), verde nos médios, âmbar perto do topo e vermelho em 0 dB |
+| **Traço branco acima da barra** | A **retenção de pico**: o maior nível recente da banda. Fica parado 1,5 s e depois desce |
+| **Escala da esquerda** | Nível em dB, a cada 6 dB (a cada 12 dB com faixa de 84 ou 96 dB) |
+| **Régua de frequência** (embaixo) | 31 Hz, 63 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 4 kHz, 8 kHz e 16 kHz |
+| **Banda destacada e texto no título** | Ao passar o mouse sobre uma banda, ela fica destacada e o título mostra a frequência central, o nível e o valor retido. Por exemplo: "125 Hz   -18.4 dB   (retenção -12.0 dB)" |
+| **Mensagem no centro** | Aparece quando não chega áudio por mais de 0,6 s. No modo arquivo: "Pressione play para ver o espectro do arquivo" |
+
+**O que entra no espectro:** a média dos dois primeiros canais, (L + R) / 2. O espectro não usa
+a ponderação K: ele mostra o nível do sinal em cada banda, não o loudness.
+
+**Como interpretar:**
+
+- Música e voz costumam ter mais energia nos graves e médios, caindo suavemente nos agudos.
+- Uma banda muito acima das vizinhas pode indicar uma ressonância ou um excesso de equalização.
+- Muita energia abaixo de 40 Hz costuma ser ruído de baixa frequência (vento, vibração, hum)
+  que gasta headroom sem ser ouvido em caixas pequenas.
+
+#### Configurações que afetam o espectro
+
+Todas em **Configurações > Analisadores**:
+
+| Configuração | Efeito |
+|---|---|
+| **Espectro: bandas** | 31 bandas (1/3 de oitava, mais detalhe) ou 10 bandas (oitava, visão geral). Cada banda de oitava soma as três bandas de terço em volta dela |
+| **Espectro: resposta** | Velocidade das barras. **Lento (1 s)**: equilíbrio tonal médio, bom para comparar mixagens. **Rápido (125 ms)**: acompanha a música. **Impulso** (sobe em 35 ms, desce em 1,5 s): pega transientes como batidas e consoantes |
+| **Espectro: topo da escala** | O nível no topo do gráfico. Manual: de 0 a -24 dB. **Auto**: acompanha a banda mais alta, arredondada para cima em passos de 6 dB (entre -48 e 0 dB); sobe na hora e desce devagar |
+| **Espectro: faixa** | Quantos dB o gráfico mostra abaixo do topo: 48, 60, 72, 84 ou 96 dB. Faixas menores ampliam diferenças pequenas |
+| **Espectro: retenção de pico** | Mostra ou esconde os traços brancos de pico |
+
+### 8.7 Vectorscópio
+
+Mostra a imagem estéreo como uma nuvem de pontos. Cada ponto é uma amostra recente do par
+esquerdo/direito.
+
+#### Elementos do vectorscópio
+
+| Elemento | O que significa |
+|---|---|
+| **Círculo externo** | O limite da escala. Na escala fixa, é o nível escolhido (0 dBFS no padrão) |
+| **Círculo interno** | Metade da amplitude do círculo externo (-6 dB) |
+| **Eixo vertical "M"** (Mid) | Sinal **mono**: esquerdo igual ao direito. Um sinal mono vira uma linha vertical |
+| **Eixo horizontal "+S / -S"** (Side) | Sinal **fora de fase**: esquerdo oposto ao direito. Pontos espalhados na horizontal indicam conteúdo que se cancela em mono |
+| **Diagonal "L"** (superior esquerda) | Sinal **só no canal esquerdo** |
+| **Diagonal "R"** (superior direita) | Sinal **só no canal direito** |
+| **Nuvem de pontos** | O som atual. Pontos além do círculo ficam presos na borda |
+| **Texto no canto inferior direito** | Na escala fixa, o nível da borda (por exemplo "0 dBFS"). No ganho automático, o ganho aplicado agora (por exemplo "Auto +12 dB") |
+| **Mensagem no centro** | Aparece quando não chega áudio. No modo arquivo: "Pressione play para ver a imagem estéreo do arquivo" |
+
+**Como ler as formas:**
+
+| Forma da nuvem | Significado |
+|---|---|
+| Linha vertical | Mono |
+| Elipse vertical | Estéreo estreito, com bastante conteúdo em comum |
+| Nuvem redonda | Estéreo largo, canais com pouco em comum |
+| Nuvem inclinada para L ou R | A mixagem pende para um lado |
+| Nuvem deitada na horizontal | Problema de fase: em mono, partes do som somem. Confira com a correlação |
+
+O vectorscópio usa os dois primeiros canais.
+
+#### Configurações que afetam o vectorscópio
+
+| Configuração | Efeito |
+|---|---|
+| **Analisadores > Vectorscópio: escala** | **Escala fixa**: a borda do círculo é um nível de 0 a -24 dBFS, em passos de 6 dB; o tamanho da nuvem mostra o nível real. **Ganho automático (lento ou rápido)**: amplia programas baixos (até cerca de +30 dB) para a nuvem sempre preencher a tela; o rápido reage em fração de segundo, o lento em alguns segundos |
 
 ---
 
@@ -613,21 +813,56 @@ Curto prazo.
 
 ## 10. Medidores de pico, correlação e imagem estéreo
 
+Ficam sempre visíveis à direita da visualização principal, em qualquer modo.
+
 ### 10.1 Medidores de pico
 
-- Uma barra segmentada **por canal** mostra o **true peak**.
-- **Retenção de pico:** a marca do maior valor fica parada pelo tempo escolhido em
-  **Configurações > Medidores > Medidores de pico: tempo de retenção** (desligado, 1, 2 (padrão),
-  3, 5 ou 10 s, ou até zerar).
-- **Linha vermelha:** o nível de alerta. Por padrão é o limite de true peak da norma; pode ser
-  um nível fixo ou ficar desligada (**Configurações > Medidores > Lâmpada "Pico" e marca nos
-  medidores de pico**).
-- **Ordem dos canais:** ITU (L R C LFE Ls Rs, padrão) ou cinema (L C R Ls Rs LFE), em
-  **Configurações > Analisadores**. Só a exibição muda; a medição é a mesma.
-- **No modo arquivo:** parado, cada barra mostra o true peak máximo do canal no arquivo inteiro;
-  durante a reprodução, acompanha o áudio que está tocando.
+Uma barra vertical segmentada por canal, que mostra o **true peak** de cada canal.
+
+#### Elementos dos medidores de pico
+
+| Elemento | O que significa |
+|---|---|
+| **"dBTP"** (topo da escala) | A unidade: decibéis de true peak |
+| **Nome do canal** (acima de cada barra) | L, R, C, LFE, Ls, Rs etc., conforme o layout |
+| **Número acima de cada barra** | O **true peak máximo** daquele canal desde o último Zerar (no modo arquivo, do arquivo inteiro). Fica vermelho se passou do nível de alerta |
+| **Barra** | O true peak atual do canal. Sobe na hora e desce a 20 dB por segundo |
+| **Parte vermelha da barra** | O trecho acima do nível de alerta |
+| **Traço de retenção** (traço claro acima da barra) | O maior valor recente, parado pelo tempo de retenção. Fica vermelho se está acima do nível de alerta |
+| **Linha vermelha horizontal** | O nível de alerta |
+| **Escala** | De +3 a -60 dBTP. Não é linear: de +3 a -30 dBTP ocupa 78 % da altura, para dar detalhe na região que importa; de -30 a -60 dBTP fica comprimido nos 22 % de baixo. O 0 dBTP e o nível de alerta sempre têm marca; as outras marcas aparecem quando há espaço |
+
+**Nível de alerta:** é o mesmo nível da lâmpada Pico: o limite de true peak da norma (padrão),
+um nível escolhido por você ou desligado. Quando a opção está desligada, ou quando a norma não
+define limite de true peak (como a Portaria 354), os medidores usam -1 dBTP como referência para
+a linha e a cor vermelha.
+
+**No modo arquivo:** parado, cada barra mostra o true peak máximo do canal no arquivo inteiro;
+durante a reprodução, acompanha o áudio que está tocando.
+
+#### Configurações que afetam os medidores de pico
+
+| Configuração | Efeito |
+|---|---|
+| **Norma** | O nível de alerta, no modo "Limite da norma" |
+| **Medidores > Lâmpada "Pico" e marca nos medidores de pico** | **Limite da norma**, **Nível** (de -12 a 0 dBTP) ou **Desligado** |
+| **Medidores > Medidores de pico: tempo de retenção** | **Desligado**: o traço de retenção acompanha a barra. **1 a 10 s**: o traço fica parado esse tempo e depois desce. **Até zerar**: o traço só volta com o Zerar, mostrando o maior pico desde o início |
+| **Analisadores > Medidores de pico: ordem dos canais** | **ITU** (L R C LFE Ls Rs) ou **Cinema** (L C R Ls Rs LFE). Só muda a ordem das barras na tela |
+| **Zerar** | Zera barras, retenções e máximos |
 
 ### 10.2 Correlação
+
+Uma barra horizontal de 21 segmentos, de **-1** (esquerda) a **+1** (direita), com o centro
+(**0**) sempre marcado em branco.
+
+| Elemento | O que significa |
+|---|---|
+| **Segmentos acesos em ciano** | Correlação positiva: do centro até o valor, para a direita |
+| **Segmentos acesos em laranja** | Correlação negativa: do centro até o valor, para a esquerda. Sinal de problema de fase |
+| **Linha "L/R"** | Correlação entre os dois primeiros canais (esquerdo e direito) |
+| **Linha "Ls/Rs"** | Só em layouts surround: correlação entre os surrounds |
+
+O valor é suavizado para não tremer. Leitura dos valores:
 
 | Valor | Significado |
 |---|---|
@@ -636,13 +871,21 @@ Curto prazo.
 | **Perto de 0** | Estéreo muito largo, pouca coisa em comum entre os canais |
 | **Negativo** | Inversão de fase: em mono, partes do som se cancelam. Verifique cabos, microfones e efeitos estéreo |
 
-É calculada entre os dois primeiros canais. Em layouts surround aparece também uma linha
-**Ls/Rs** para o par surround.
+A correlação não tem configurações.
 
-### 10.3 Imagem estéreo
+### 10.3 Imagem estéreo (Mid/Side)
 
-Um triângulo que se inclina para o lado mais forte. Um triângulo alto indica sinal mono e um
-baixo indica sinal largo. Ajuda a perceber uma mixagem que pende para um lado.
+Um semicírculo com uma linha de base e as etiquetas **Esquerda** e **Direita**. Dentro dele,
+um triângulo mostra o equilíbrio e a largura do som:
+
+| Elemento | O que significa |
+|---|---|
+| **Inclinação do topo do triângulo** | Para que lado o som pende. Topo no centro: equilibrado. Topo para a esquerda ou para a direita: aquele lado está mais forte |
+| **Altura do triângulo** | A proporção de conteúdo mono (Mid). Triângulo alto: sinal quase mono |
+| **Largura da base** | A largura estéreo. Base larga e triângulo baixo: sinal muito largo |
+
+O triângulo some quando não há sinal válido. Ajuda a perceber uma mixagem que pende para um
+lado ou que ficou estreita demais. A imagem estéreo não tem configurações.
 
 ---
 
@@ -795,7 +1038,7 @@ idioma, o dispositivo de áudio, a norma personalizada e as normas salvas são m
 
 | Opção | Valores (padrão em **negrito**) | Para que serve |
 |---|---|---|
-| **Idioma** | English, **Português (Brasil)**, Español (España) | Idioma da interface |
+| **Idioma** | English, Português (Brasil), Español (España) (padrão: o idioma escolhido no instalador) | Idioma da interface |
 | **Entrada e saída de áudio (modo ao vivo)** | Botão **Configurações do dispositivo de áudio...** | Escolhe interface, driver (WASAPI, ASIO...), canais ativos, taxa de amostragem e tamanho do buffer. Inclui dispositivos virtuais e de loopback. Só no aplicativo; no plug-in o áudio vem da trilha do host |
 | **Arquivos ADM: renderizar para** | 2.0, 5.1, 5.1.4, **7.1.4**, 9.1.4, 22.2 | Layout usado para renderizar arquivos ADM antes da medição ([seção 11.9](#119-layouts-e-áudio-imersivo)). O **(?)** explica o que é ADM |
 | **Log de medição: uma linha a cada** | 100 ms, **1 s**, 10 s | Intervalo entre as linhas do CSV gravado pelo botão Log |
@@ -811,7 +1054,7 @@ idioma, o dispositivo de áudio, a norma personalizada e as normas salvas são m
 | Opção | Valores (padrão em **negrito**) | Para que serve |
 |---|---|---|
 | **Unidade de loudness** | **LUFS**, LKFS, LU (relativo ao alvo) | LUFS e LKFS são a mesma medida com nomes diferentes (EBU e ITU/ATSC). Use o nome que a sua norma usa. **LU** mostra tudo em relação ao alvo: 0 LU = no alvo, prático para saber de imediato quanto falta |
-| **Radar: tempo por volta** | 1 min, **5 min**, 15 min, 1 h, 4 h, 24 h | Quanto tempo uma volta do radar cobre. Curto para mixar uma música; longo para acompanhar uma programação inteira |
+| **Radar: tempo por volta** | 1 min, **5 min**, 15 min, 1 h, 4 h, 24 h | Quanto tempo uma volta do radar cobre e quanto tempo o histórico de loudness mostra no modo ao vivo. Curto para mixar uma música; longo para acompanhar uma programação inteira |
 | **Radar: LU entre anéis** | 3 a 12 LU (**6 LU**) | Escala do radar. 6 LU cobre de -36 a +12 LU; 3 LU amplia de -18 a +6 LU |
 | **Radar: faixa do mostrador momentâneo** | +9 LU, **+18 LU** | Nível na posição de 3 horas do anel externo. +9 LU amplia a escala para programas mantidos perto do alvo |
 | **Lâmpada "Alto": momentâneo acima do alvo em** | 2 a 15 LU (**8 LU**) | Quanto o momentâneo precisa passar do alvo para a lâmpada Alto acender |
