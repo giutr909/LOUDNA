@@ -1,0 +1,29 @@
+# Build output and downloaded dependencies
+/build/
+/out/
+CMakeUserPresets.json
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+.DS_Store
+Thumbs.db
+
+# Local tooling / assistant files
+.claude/
+CLAUDE.local.md
+
+# Never commit private material (reference documents, test recordings, SDKs)
+/private/
+/reference/
+*.pdf
+/sdk/
+asiosdk*/
+
+# Logs and temporary files
+*.log
+*.tmp

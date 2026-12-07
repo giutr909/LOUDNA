@@ -1,0 +1,11 @@
+name: Feature request
+description: Suggest an improvement or a new standard preset
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes: { label: What do you need to do, and why? }
+    validations: { required: true }
+  - type: textarea
+    id: reference
+    attributes: { label: Standard or document it relies on (official designation and revision) }

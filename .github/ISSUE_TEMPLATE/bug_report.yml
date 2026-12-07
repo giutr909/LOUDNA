@@ -1,0 +1,33 @@
+name: Bug report
+description: Something does not work or a measurement looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before attaching a log, review it and remove anything you do not want to share.
+        Do not attach media you do not have the right to publish.
+  - type: input
+    id: version
+    attributes: { label: Version, placeholder: "0.1.0" }
+    validations: { required: true }
+  - type: dropdown
+    id: form
+    attributes:
+      label: Where does it happen?
+      options: [Standalone application, VST3 plug-in, Command-line analyser, Installer]
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: Operating system, audio device / driver type, host application type }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected and actual result (for measurements, include the reference value and its source) }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes: { label: Relevant log lines, render: text }
