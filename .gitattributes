@@ -9,3 +9,6 @@
 *.wav binary
 *.ttf binary
 *.otf binary
+
+# Icon build helper: keep it out of the GitHub language bar
+resources/icons/*.py linguist-vendored
