@@ -38,7 +38,7 @@ the next one starts.
       9.1.6, custom positions and weights)
 - [x] EBU +9 / +18 relative scales, LU display mode
 - [ ] Leq(m) measurement for cinema
-- [ ] Code signing and installer release pipeline
+- [ ] Code signing of the installer
 - [ ] Accessibility review (keyboard navigation, screen reader labels, colour-blind safe palette)
 
 ## Phase 2 – Linux (Debian / Ubuntu x64)

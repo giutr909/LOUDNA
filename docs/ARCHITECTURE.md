@@ -16,8 +16,8 @@
 |---|---|---|
 | Language | C++20 | Deterministic performance (no GC pauses), the language of every audio plug-in SDK, mature tooling on all three platforms |
 | Audio I/O, plug-in formats, GUI | JUCE 8 (AGPLv3 edition) | One API for ASIO / WASAPI / DirectSound, CoreAudio, ALSA / JACK; VST3 / AU / standalone wrappers; GPU-accelerated 2D UI |
-| Build | CMake ≥ 3.25 with presets | Native IDE projects on Windows / macOS, Ninja on Linux, reproducible CI |
-| Tests | Catch2 v3 + CTest | Header-light, runs everywhere, integrates with CI |
+| Build | CMake ≥ 3.25 with presets | Native IDE projects on Windows / macOS, Ninja on Linux, reproducible builds |
+| Tests | Catch2 v3 + CTest | Header-light, runs everywhere, one command (`ctest`) |
 | Installer (Windows) | Inno Setup 6 | Free, scriptable, supports the multilingual wizard, licence page and custom folder pages required |
 
 ## Repository layout
