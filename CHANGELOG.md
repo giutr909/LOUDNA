@@ -6,6 +6,8 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-07
+
 ### Security
 - A damaged or hostile media file can no longer crash the application, the plug-in host or
   the command-line tool: channel count, sample rate and duration read from file headers and
@@ -63,10 +65,8 @@ All notable changes are documented here. The format follows
 - True-peak, correlation and stereo-image meters in file mode (whole-file peaks when
   stopped, the audio being played during playback).
 - Native window title bar with maximise button (double-click and Windows snap layouts too).
-- Streaming platform presets in two groups. Audio: Spotify, Spotify (Loud), Apple Music,
-  Apple Podcasts, YouTube Music, Deezer, TIDAL, Amazon Music. Video: YouTube, Netflix,
-  Prime Video, HBO Max, Vimeo. The tooltip of the standard list shows the source of the
-  chosen preset (official or reported).
+- Streaming platform presets in two groups (audio and video). The tooltip of the standard
+  list shows the source of the chosen preset (official or reported).
 - "(?)" help next to "ADM files: render to" in Settings (tooltip on hover, bubble on click).
 - Custom standard: target, tolerances and optional limits (true peak, loudness range,
   short-term maximum / minimum, momentary maximum) set in Settings, chosen as "Custom" in
@@ -159,3 +159,6 @@ All notable changes are documented here. The format follows
   The radar ring labels sit on their rings, and the dial and the rings use the same band
   colours as the bars and the histogram. The momentary dial lights up to the tick nearest
   the value.
+
+[Unreleased]: https://github.com/giutr909/LOUDNA/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/giutr909/LOUDNA/releases/tag/v0.1.0
